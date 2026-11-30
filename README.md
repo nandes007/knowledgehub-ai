@@ -12,6 +12,7 @@ The project addresses a common problem: important knowledge is often scattered a
 - [How it works](#how-it-works)
 - [Access model](#access-model)
 - [Tech stack](#tech-stack)
+- [Self-host with prebuilt images](#self-host-with-prebuilt-images)
 - [Run locally with Docker](#run-locally-with-docker)
 - [Run without Docker](#run-without-docker)
 - [Configuration](#configuration)
@@ -117,6 +118,25 @@ knowledgehub-ai/
 ├── docker-compose.yml       # local development stack
 └── .env.example             # documented environment variables
 ```
+
+## Self-host with prebuilt images
+
+No clone or build needed, only Docker with the Compose plugin:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nandes007/knowledgehub-ai/main/install.sh | sh
+```
+
+This creates `./knowledgehub/` with `docker-compose.yml` and `knowledgehub.env` (database password and JWT secret generated). Set `OPENAI_API_KEY` in `knowledgehub.env`, then re-run the installer or start the stack:
+
+```bash
+cd knowledgehub
+docker compose --env-file knowledgehub.env up -d
+```
+
+The app is served at <http://localhost>, with the API under `/api`. Set `SITE_ADDRESS=kh.example.com` for automatic HTTPS. Re-running the installer upgrades to the latest images and keeps `knowledgehub.env`; pin a version with `APP_RELEASE`. Create the first instance admin as described [below](#create-the-first-instance-admin), adding `--env-file knowledgehub.env` to the command.
+
+Images are published to GHCR (`ghcr.io/nandes007/knowledgehub-backend` and `-frontend`) on every `v*` tag.
 
 ## Run locally with Docker
 

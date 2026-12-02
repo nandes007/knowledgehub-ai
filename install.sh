@@ -50,9 +50,19 @@ fi
 docker compose --env-file knowledgehub.env pull
 docker compose --env-file knowledgehub.env up -d
 
+site=$(sed -n 's/^SITE_ADDRESS=//p' knowledgehub.env)
+port=$(sed -n 's/^HTTP_PORT=//p' knowledgehub.env)
+if [ -n "$site" ]; then
+  url="https://$site"
+elif [ -z "$port" ] || [ "$port" = 80 ]; then
+  url="http://localhost"
+else
+  url="http://localhost:$port"
+fi
+
 cat <<EOF
 
-KnowledgeHub AI is running. Open http://localhost (or your SITE_ADDRESS).
+KnowledgeHub AI is running. Open $url
 
 Create the first instance admin:
   cd $(pwd) && docker compose --env-file knowledgehub.env exec backend \\
